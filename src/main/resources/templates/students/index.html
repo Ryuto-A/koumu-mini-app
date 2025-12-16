@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>生徒一覧 | 校務ミニアプリ</title>
+</head>
+<body>
+    <h1>生徒一覧</h1>
+
+    <p><a th:href="@{/}">← トップページに戻る</a></p>
+
+    <table border="1" cellspacing="0" cellpadding="4">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>学年</th>
+            <th>クラス</th>
+            <th>氏名</th>
+            <th>コース</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}">1</td>
+            <td th:text="${student.grade}">1</td>
+            <td th:text="${student.classroom}">1A</td>
+            <td th:text="${student.name}">山田 太郎</td>
+            <td th:text="${student.course}">文系</td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>校務ミニアプリ（仮）</title>
+</head>
+<body>
+    <h1>校務ミニアプリ（仮）</h1>
+
+    <p th:text="${message}">ここにメッセージが入ります</p>
+
+    <hr>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/students}">生徒一覧</a></li>
+            <li><a href="#">教材一覧（あとで作成）</a></li>
+        </ul>
+
+    <p>今は環境確認用のトップページです。</p>
+</body>
+</html>

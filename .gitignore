@@ -1,0 +1,20 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# Build artifacts
+*.class
+
+# H2 database files (念のためファイルDBを使う場合に備え)
+*.h2.db
+*.mv.db
+*.trace.db

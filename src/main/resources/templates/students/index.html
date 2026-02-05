@@ -9,12 +9,15 @@
 
     <p><a th:href="@{/}">← トップページに戻る</a></p>
 
+    <p><a th:href="@{/students/new}">+ 生徒を新規登録</a></p> <!-- ★追加 -->
+
     <table border="1" cellspacing="0" cellpadding="4">
         <thead>
         <tr>
             <th>ID</th>
             <th>学年</th>
             <th>クラス</th>
+            <th>出席番号</th>  <!-- ★追加 -->
             <th>氏名</th>
             <th>コース</th>
         </tr>
@@ -24,7 +27,13 @@
             <td th:text="${student.id}">1</td>
             <td th:text="${student.grade}">1</td>
             <td th:text="${student.classroom}">1A</td>
-            <td th:text="${student.name}">山田 太郎</td>
+            <td th:text="${student.attendanceNumber}">1</td>  <!-- ★追加 -->
+            <td>
+                <a th:href="@{/students/{id}(id=${student.id})}"
+                   th:text="${student.name}">
+                    山田 太郎
+                </a>
+            </td>
             <td th:text="${student.course}">文系</td>
         </tr>
         </tbody>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>生徒詳細 | 校務ミニアプリ</title>
+</head>
+<body>
+<h1>生徒詳細</h1>
+
+<p>
+    <a th:href="@{/students}">← 生徒一覧に戻る</a>
+    |
+    <a th:href="@{/students/{id}/edit(id=${student.id})}">この生徒を編集する</a>
+</p>
+
+
+<table border="1" cellspacing="0" cellpadding="4">
+    <tbody>
+    <tr>
+        <th>ID</th>
+        <td th:text="${student.id}">1</td>
+    </tr>
+    <tr>
+        <th>学年</th>
+        <td th:text="${student.grade}">1</td>
+    </tr>
+    <tr>
+        <th>クラス</th>
+        <td th:text="${student.classroom}">1A</td>
+    </tr>
+    <tr>
+        <th>出席番号</th>
+        <td th:text="${student.attendanceNumber}">1</td>
+    </tr>
+    <tr>
+        <th>氏名</th>
+        <td th:text="${student.name}">山田 太郎</td>
+    </tr>
+    <tr>
+        <th>コース</th>
+        <td th:text="${student.course}">文系</td>
+    </tr>
+</tbody>
+</table>
+
+<!-- ★ 削除ボタン付きフォームを追加 -->
+<form th:action="@{/students/{id}/delete(id=${student.id})}"
+      method="post"
+      onsubmit="return confirm('本当に削除しますか？');">
+    <button type="submit">この生徒を削除する</button>
+</form>
+
+</body>
+</html>

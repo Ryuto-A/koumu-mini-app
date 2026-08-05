@@ -20,6 +20,9 @@ import java.util.List;
 import jakarta.validation.Valid;
 import org.springframework.validation.BindingResult;
 
+// 検索機能追加
+import org.springframework.web.bind.annotation.RequestParam;  // コントローラで検索条件の受け取り
+
 @Controller
 @RequestMapping("/students")
 public class StudentController {
@@ -32,11 +35,34 @@ public class StudentController {
     }
 
     @GetMapping
-    public String index(Model model) {
-        // ★ 仮データではなく、DBからすべての生徒を取得
-        List<Student> students = studentRepository.findAll();
+    public String index(
+            @RequestParam(name = "grade", required = false) Integer grade,
+            @RequestParam(name = "classroom", required = false) String classroom,
+            Model model
+    ) {
+        List<Student> students;
 
+        if (grade != null && classroom != null && !classroom.isBlank()) {
+            // 学年＋クラス両方指定 → 絞り込み
+            students = studentRepository.findByGradeAndClassroom(grade, classroom);
+        } else if (grade != null) {
+            // 学年だけ指定 → 学年で絞り込み
+            students = studentRepository.findByGrade(grade);
+        
+        } else if (classroom != null && !classroom.isBlank()) {
+            // クラスだけ絞り込み
+            students = studentRepository.findByClassroom(classroom);
+        
+        } else {
+            // 何も指定なし → 全件
+            students = studentRepository.findAll();
+        }
+
+        // 画面側で「フォームの初期値」に使うため、条件も渡しておく
         model.addAttribute("students", students);
+        model.addAttribute("searchGrade", grade);
+        model.addAttribute("searchClassroom", classroom);
+
         return "students/index";
     }
 

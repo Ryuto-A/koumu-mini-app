@@ -9,12 +9,28 @@
 
     <p><a th:href="@{/}">← トップページに戻る</a></p>
 
+    <!-- ★ 学年・クラスで絞り込むフォームを追加 -->
+    <form th:action="@{/students}" method="get" style="margin-bottom: 1em;">
+        学年:
+        <input type="number" name="grade" min="1" max="3"
+               th:value="${searchGrade}">
+        クラス:
+        <input type="text" name="classroom" placeholder="1A など"
+               th:value="${searchClassroom}">
+        <button type="submit">検索</button>
+        <a th:href="@{/students}">リセット</a>
+    </form>
+
+    <!-- 新規作成部分 -->
+    <p><a th:href="@{/students/new}">+ 生徒を新規登録</a></p>
+
     <table border="1" cellspacing="0" cellpadding="4">
         <thead>
         <tr>
             <th>ID</th>
             <th>学年</th>
             <th>クラス</th>
+            <th>出席番号</th>
             <th>氏名</th>
             <th>コース</th>
         </tr>
@@ -24,7 +40,13 @@
             <td th:text="${student.id}">1</td>
             <td th:text="${student.grade}">1</td>
             <td th:text="${student.classroom}">1A</td>
-            <td th:text="${student.name}">山田 太郎</td>
+            <td th:text="${student.attendanceNumber}">1</td>  <!-- ★追加 -->
+            <td>
+                <a th:href="@{/students/{id}(id=${student.id})}"
+                   th:text="${student.name}">
+                    山田 太郎
+                </a>
+            </td>
             <td th:text="${student.course}">文系</td>
         </tr>
         </tbody>

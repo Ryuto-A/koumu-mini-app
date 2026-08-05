@@ -16,13 +16,13 @@ public class KoumuMiniAppApplication {
 
     // アプリ起動時に一度だけ実行される「初期データ投入」用の処理
     @Bean
-    public CommandLineRunner initData(StudentRepository studentRepository) {
-        return args -> {
-            if (studentRepository.count() == 0) {
-                studentRepository.save(new Student(null, 1, "1A", "山田 太郎", "文系"));
-                studentRepository.save(new Student(null, 1, "1A", "佐藤 花子", "理系"));
-                studentRepository.save(new Student(null, 2, "2B", "鈴木 一郎", "文系"));
-            }
-        };
-    }
+	public CommandLineRunner initData(StudentRepository studentRepository) {
+    	return args -> {
+        	if (studentRepository.count() == 0) {
+            	studentRepository.save(new Student(1, "1A", 1, "山田 太郎", "文系"));
+            	studentRepository.save(new Student(1, "1A", 2, "佐藤 花子", "理系"));
+            	studentRepository.save(new Student(2, "2B", 5, "鈴木 一郎", "文系"));
+        	}
+    	};
+	}
 }

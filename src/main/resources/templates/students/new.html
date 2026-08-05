@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>生徒新規登録 | 校務ミニアプリ</title>
+</head>
+<body>
+<h1>生徒新規登録</h1>
+
+<p><a th:href="@{/students}">← 生徒一覧に戻る</a></p>
+
+<form th:action="@{/students}" th:object="${student}" method="post">
+
+    <!-- ★ バリデーションエラーがある場合のメッセージ（★ form の中に移動） -->
+    <div th:if="${#fields.hasErrors('*')}" style="color: red; margin-bottom: 1em;">
+        <p>入力内容に誤りがあります。各項目のメッセージを確認してください。</p>
+    </div>
+
+    <table border="1" cellspacing="0" cellpadding="4">
+        <tbody>
+        <tr>
+            <th>学年</th>
+            <td>
+                <input type="number" th:field="*{grade}" min="1" max="3">
+                <div th:if="${#fields.hasErrors('grade')}"
+                     th:errors="*{grade}"
+                     style="color: red;"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>クラス</th>
+            <td>
+                <input type="text" th:field="*{classroom}" placeholder="1A など">
+                <div th:if="${#fields.hasErrors('classroom')}"
+                     th:errors="*{classroom}"
+                     style="color: red;"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>出席番号</th>
+            <td>
+                <input type="number" th:field="*{attendanceNumber}" min="1">
+                <div th:if="${#fields.hasErrors('attendanceNumber')}"
+                     th:errors="*{attendanceNumber}"
+                     style="color: red;"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>氏名</th>
+            <td>
+                <input type="text" th:field="*{name}">
+                <div th:if="${#fields.hasErrors('name')}"
+                     th:errors="*{name}"
+                     style="color: red;"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>コース</th>
+            <td>
+                <input type="text" th:field="*{course}" placeholder="文系 / 理系 など">
+                <div th:if="${#fields.hasErrors('course')}"
+                     th:errors="*{course}"
+                     style="color: red;"></div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p>
+        <button type="submit">登録する</button>
+    </p>
+</form>
+
+</body>
+</html>
